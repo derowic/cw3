@@ -1,0 +1,3 @@
+# Do testów lokalnych (nie trafia do obrazu w chmurze).
+-r requirements.txt
+pytest==9.1.1
