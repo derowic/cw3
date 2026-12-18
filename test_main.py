@@ -213,3 +213,10 @@ def test_local_smoke_result_does_not_overwrite_cloud_proof() -> None:
 
 
 # © Błażej Strus 2026
+def test_summarize_with_max_words():
+    response = client.post("/summarize", json={"text": "a" * 30, "max_words": 10})
+    assert response.status_code == 200
+
+def test_summarize_max_words_too_small():
+    response = client.post("/summarize", json={"text": "a" * 30, "max_words": 2})
+    assert response.status_code == 422

@@ -38,6 +38,7 @@ class SummarizeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     text: str = Field(min_length=MIN_TEXT_CHARS, max_length=MAX_TEXT_CHARS)
+    max_words: int = Field(default=30, ge=5, le=100)
 
 
 class SummarizeResponse(BaseModel):
@@ -73,7 +74,7 @@ def summarize(
 ) -> SummarizeResponse:
     """Streść tekst. Błąd dostawcy modelu zamieniamy na 502 z nazwą błędu, bez klucza."""
     try:
-        result = client.summarize(request.text, SUMMARY_WORDS)
+        result = client.summarize(request.text, request.max_words)
     except LLMError as exc:
         raise HTTPException(status_code=LLM_ERROR_STATUS, detail=f"LLM error: {exc}") from exc
     return SummarizeResponse(
